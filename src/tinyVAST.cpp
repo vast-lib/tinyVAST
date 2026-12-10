@@ -149,7 +149,8 @@ Type objective_function<Type>::operator() (){
   PARAMETER( log_kappa );
   PARAMETER_VECTOR( ln_H_input );
 
-  // Anisotropy elements
+  // Anisotropy elements; first construct the H matrix as this is what we want
+  // to report
   matrix<Type> H( ln_H_input.size(), ln_H_input.size() );
   H.setZero();
   H(0,0) = exp(ln_H_input(0));
@@ -159,8 +160,29 @@ Type objective_function<Type>::operator() (){
   for( int i=2; i<ln_H_input.size(); i++ ){
     H(i,i) = exp(ln_H_input(i));
   }
+  // Now construct the adjugate of H. This can be done directly because we know
+  // the structure of H. This can then be passed to the G_spde_covariates
+  // object. 
+  matrix<Type> adjH( ln_H_input.size(), ln_H_input.size());
+  Type detH = 1.0;
+  adjH.setZero();
+  // Using the inverse of a 2x2 matrix
+  adjH(0, 0) = (1.0 + ln_H_input(1)*ln_H_input(1)) / exp(ln_H_input(0));
+  adjH(1, 0) = -ln_H_input(1);
+  adjH(0, 1) = -ln_H_input(1);
+  adjH(1, 1) = exp(ln_H_input(0));
+  for ( int i=2; i<ln_H_input.size(); i++ ){
+    // The upper left 2x2 block has determinant 1, and the rest of the matrix
+    // is diagonal so we can just accumulate the determinant in this loop
+    detH *= exp(ln_H_input(i));
+    // The inverse of a diagonal is just the inverse of the values
+    adjH(i,i) = exp(-ln_H_input(i));
+  }
+  adjH *= detH;
+
 
   REPORT( H );
+  REPORT( adjH );
   // Spatial settings
   Type log_tau = 0.0;
   Type range = NAN;
@@ -222,7 +244,7 @@ Type objective_function<Type>::operator() (){
     PARAMETER_VECTOR( triangle_k );
     // Build precision
     //Eigen::SparseMatrix<Type> G1 = G_spde_covariates( spatial_list, H, V_zk, triangle_k );
-    Eigen::SparseMatrix<Type> G1 = G_spde_covariates( spatial_list, H, triangle_k );
+    Eigen::SparseMatrix<Type> G1 = G_spde_covariates( spatial_list, adjH, triangle_k );
     REPORT( G1 );
     Q_ss = exp(4.0*log_kappa)*spatial_list.G0 + Type(2.0)*exp(2.0*log_kappa)*G1 + G1*spatial_list.G0_inv*G1;
     log_tau = log( 1.0 / (exp(log_kappa) * sqrt(4.0*M_PI)) );

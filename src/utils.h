@@ -107,7 +107,7 @@ struct spde_covariates_t{
 template<class Type>
 Eigen::SparseMatrix<Type> G_spde_covariates(
     const spde_covariates_t<Type> &spde,
-    matrix<Type> H_jj,
+    matrix<Type> adjH_jj,
     //matrix<Type> V_zk,
     const vector<Type> &triangle_k ){
 
@@ -137,7 +137,7 @@ Eigen::SparseMatrix<Type> G_spde_covariates(
 
   // Calculate adjugate of H
   //matrix<Type> adjH_jj = H_jj.inverse() * H_jj.determinant();  // CAUSES CRASH
-  matrix<Type> adjH_jj = H_jj.adjoint();
+  // matrix<Type> adjH_jj = H_jj.adjoint();
 
   // Assemble stiffness G
   for( int t=0; t<n_t; t++ ){
