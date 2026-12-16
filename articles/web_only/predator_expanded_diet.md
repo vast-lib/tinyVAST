@@ -217,7 +217,7 @@ ggplot( proportions ) +
 
 ![](predator_expanded_diet_files/figure-html/unnamed-chunk-5-1.png)
 
-Runtime for this vignette: 30.25 secs
+Runtime for this vignette: 29.39 secs
 
 ### Works cited
 

@@ -118,7 +118,7 @@ out
 #>     variables = c("f1", "f2", 1:n_c), distribution_column = "dist")
 #> 
 #> Run time: 
-#> Time difference of 1.118881 secs
+#> Time difference of 1.047196 secs
 #> 
 #> Family: 
 #> $obs
@@ -304,7 +304,7 @@ knitr::kable( Lhat_cf,
 
 Rotated estimated loadings with full rank {.table}
 
-Runtime for this vignette: 5.46 secs
+Runtime for this vignette: 5.29 secs
 
 ## Works cited
 

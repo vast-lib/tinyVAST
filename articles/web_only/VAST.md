@@ -95,7 +95,7 @@ mytinyVAST
 #>     spacetime_term = spacetime_term, family = tweedie(), spatial_domain = mesh)
 #> 
 #> Run time: 
-#> Time difference of 4.719227 secs
+#> Time difference of 4.444407 secs
 #> 
 #> Family: 
 #> $obs
@@ -325,7 +325,7 @@ knitr::kable( cbind("run times (sec.)"=Times), digits=1)
 
 | run times (sec.).tinyVAST | run times (sec.).VAST | run times (sec.).sdmTMB |
 |:--------------------------|:----------------------|:------------------------|
-| 4.7 secs                  | NA                    | 4.6 secs                |
+| 4.4 secs                  | NA                    | 4 secs                  |
 
 ### Delta models
 
@@ -352,7 +352,7 @@ mydelta2
 #>     spatial_domain = mesh)
 #> 
 #> Run time: 
-#> Time difference of 4.358369 secs
+#> Time difference of 3.889117 secs
 #> 
 #> Family: 
 #> $obs
@@ -511,7 +511,7 @@ out
 #>     family = tweedie(), spatial_domain = mesh)
 #> 
 #> Run time: 
-#> Time difference of 17.76776 secs
+#> Time difference of 15.6895 secs
 #> 
 #> Family: 
 #> $obs
