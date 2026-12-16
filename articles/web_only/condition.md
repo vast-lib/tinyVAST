@@ -102,7 +102,7 @@ fit = tinyVAST( data = formed_data,
            distribution_column = "Type",
            times = 1982:2016 )
 #> Warning: The model may not have converged. Maximum final gradient:
-#> 0.0809556130702113.
+#> 0.141029038952908.
 ```
 
 We can look at structural parameters using summary functions:
@@ -112,24 +112,24 @@ We can look at structural parameters using summary functions:
 # spatial terms
 summary(fit, "space_term")
 #>   heads        to      from parameter start      Estimate   Std_Error
-#> 1     2   Biomass   Biomass         1  <NA>  1.423897e+00 0.133050660
-#> 2     2 Condition Condition         2  <NA> -3.316159e-02 0.004167335
-#> 3     1 Condition   Biomass         3  <NA>  9.501542e-05 0.004855007
-#>      z_value      p_value
-#> 1 10.7019138 9.969750e-27
-#> 2 -7.9575054 1.755424e-15
-#> 3  0.0195706 9.843859e-01
+#> 1     2   Biomass   Biomass         1  <NA>  1.423929e+00 0.133057212
+#> 2     2 Condition Condition         2  <NA> -3.316067e-02 0.004167117
+#> 3     1 Condition   Biomass         3  <NA>  9.593454e-05 0.004854930
+#>       z_value      p_value
+#> 1 10.70162986 1.000035e-26
+#> 2 -7.95769948 1.752674e-15
+#> 3  0.01976023 9.842346e-01
 
 # spatio-temporal terms
 summary(fit, "spacetime_term")
 #>   heads        to      from parameter start lag     Estimate   Std_Error
-#> 1     2   Biomass   Biomass         1  <NA>   0  0.966431757 0.024274940
-#> 2     2 Condition Condition         2  <NA>   0 -0.040542380 0.002723404
-#> 3     1 Condition   Biomass         3  <NA>   0  0.008199743 0.003339303
+#> 1     2   Biomass   Biomass         1  <NA>   0  0.966426186 0.024274668
+#> 2     2 Condition Condition         2  <NA>   0 -0.040542109 0.002723379
+#> 3     1 Condition   Biomass         3  <NA>   0  0.008199596 0.003339293
 #>      z_value      p_value
-#> 1  39.811911 0.000000e+00
-#> 2 -14.886657 4.023914e-50
-#> 3   2.455525 1.406789e-02
+#> 1  39.812127 0.000000e+00
+#> 2 -14.886692 4.021822e-50
+#> 3   2.455489 1.406931e-02
 ```
 
 ## Abundance-weighted expansion
@@ -211,7 +211,7 @@ ggplot( cond_tz ) +
 
 ![](condition_files/figure-html/condition-timeseries-1.png)
 
-Runtime for this vignette: 14.1 mins
+Runtime for this vignette: 7.21 mins
 
 #### Works cited
 
